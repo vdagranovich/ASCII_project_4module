@@ -303,13 +303,16 @@ void clearConsoleScreen() {
     std::cout << "\033[2J\033[1;1H" << std::flush;
 #endif
 }
+// заимствованная часть из интернета std::cout << "\033[2J\033[1;1H" << std::flush;
+// \033[2J (Очистка экрана)
+// \033[1;1H (Перенос курсора)
 
 /**
  * @brief Главная диспетчерская точка входа рантайма приложения.
  * @return int Статус завершения процесса (0 - успех, 1 - критический сбой).
  */
 int main() {
-    std::locale::global(std::locale(""));
+    // std::locale::global(std::locale(""));
     std::cout << "=== ASCII GIF & Images converter! ===" << std::endl;
     
     try {
@@ -346,8 +349,6 @@ int main() {
                     }
                     std::cout << std::flush;
 
-                    int sleep_time = (frame.delay_ms > 0) ? frame.delay_ms : 100;
-                    std::this_thread::sleep_for(std::chrono::milliseconds(sleep_time));
                 }
             }
         } else {
